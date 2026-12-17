@@ -13,6 +13,7 @@
   var app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   // In de browser meteen door. Als geïnstalleerde app eerst uitleggen, want die moet opnieuw op het beginscherm.
   if (!app) location.replace(nieuw);
+  if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf('boei-') === 0) caches.delete(k); }); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
 </script>
 <style>
